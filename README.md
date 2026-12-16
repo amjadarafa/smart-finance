@@ -1,3 +1,5 @@
+> ⚠️ This is a prototype/demo for educational purposes. Bank connections and data are simulated.
+> 
 # Smart Finance
 
 Smart Finance is a web-based financial assessment platform designed to help small-business owners apply for loans.
