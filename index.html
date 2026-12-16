@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Finance | تمويل المشروعات الصغيرة</title>
+  <style>
+    :root {
+      --navy:#10233f; --blue:#246bce; --cyan:#56b9c7; --ink:#17243a;
+      --muted:#718096; --bg:#f4f7fb; --card:#fff; --line:#e5ebf3;
+      --green:#15966e; --amber:#e5a21a; --red:#d85b67;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:30}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;color:var(--navy)}
+    .brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--blue));color:white;display:grid;place-items:center;font-size:20px}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .stage-navigation{position:relative;flex-shrink:0}
+    .stage-navigation summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;color:var(--navy);padding:9px 12px;font-weight:850;white-space:nowrap}
+    .stage-navigation summary::-webkit-details-marker{display:none}
+    .stage-navigation summary:focus-visible,.stage-navigation button:focus-visible{outline:3px solid #8bb4ed;outline-offset:2px}
+    .stage-navigation nav{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:40;min-width:220px;padding:7px;display:grid;gap:3px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,40,70,.15)}
+    .stage-navigation button{border:0;background:transparent;color:var(--navy);padding:9px 10px;border-radius:8px;text-align:right;font-weight:750;white-space:nowrap}
+    .stage-navigation button:hover{background:#edf4ff;color:var(--blue)}
+    .role-switch{display:flex;background:#eef3f8;border-radius:12px;padding:4px}
+    .role-switch button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 12px;font-weight:800}
+    .role-switch button.active{background:white;color:var(--navy);box-shadow:0 2px 8px rgba(20,40,70,.08)}
+    .language-toggle{border:1px solid var(--line);border-radius:10px;background:white;color:var(--navy);padding:8px 11px;font-weight:850}
+    .avatar{width:40px;height:40px;border:0;border-radius:50%;background:#e8eef7}
+    .layout{max-width:1380px;margin:auto;padding:24px 3% 60px}
+    .view{display:none}
+    .view.active{display:block}
+    .welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+    .welcome p{color:var(--muted);margin-bottom:4px}
+    .welcome h1{font-size:30px}
+    .primary,.secondary,.danger{border:0;border-radius:11px;padding:11px 15px;font-weight:850}
+    .primary{background:var(--blue);color:white}
+    .secondary{background:white;border:1px solid var(--line);color:var(--navy)}
+    .danger{background:#fff1f2;color:var(--red)}
+    .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.55fr);gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(32,50,78,.04)}
+    .card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .card-title h2{font-size:18px}
+    .stepper{display:flex;align-items:center;gap:6px;margin-bottom:16px}
+    .step{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:800}
+    .step i{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#edf2f7;font-style:normal}
+    .step.done i,.step.active i{background:var(--blue);color:white}
+    .step.done,.step.active{color:var(--navy)}
+    .step-line{height:2px;flex:1;min-width:8px;background:var(--line)}
+    .step-line.done{background:var(--blue)}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{font-size:13px;font-weight:850}
+    input,select,textarea{width:100%;margin-top:7px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:white;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#8bb4ed;box-shadow:0 0 0 3px #edf4ff}
+    textarea{min-height:90px;resize:vertical}
+    .full{grid-column:1/-1}
+    .month-table{width:100%;border-collapse:collapse;margin-top:8px}
+    .month-table th,.month-table td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}
+    .month-table th{font-size:12px;color:var(--muted)}
+    .month-table input{margin:0;padding:8px}
+    .upload-zone{border:2px dashed #b9c9df;border-radius:14px;padding:24px;text-align:center;background:#f9fbfe}
+    .upload-zone.drag{background:#edf5ff;border-color:var(--blue)}
+    .upload-zone b{display:block;margin:8px 0 4px}
+    .upload-zone small{color:var(--muted)}
+    .file-list{display:grid;gap:8px;margin-top:10px}
+    .file-item{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px}
+    .file-details{display:grid;gap:3px;text-align:right}
+    .verification-status{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:850}
+    .verification-status.good{background:#dcf5e7;color:#17683a}
+    .verification-status.review{background:#fff4d6;color:#8a6416}
+    .verification-status.risk{background:#fff0f1;color:#9d3039}
+    .verification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+    .verification-grid input{margin:0}
+    .invoice-verification-record+.invoice-verification-record{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+    .document-check{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#fafcff}
+    .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+    .side-stack{display:grid;gap:16px}
+    .owner-insights{display:grid;gap:16px}
+    .score-card{background:linear-gradient(145deg,var(--navy),#1d4b82);color:white}
+    .score-top{display:flex;justify-content:space-between;align-items:center}
+    .score-ring{width:98px;height:98px;border-radius:50%;background:conic-gradient(var(--cyan) var(--score,0%),rgba(255,255,255,.12) 0);display:grid;place-items:center}
+    .score-ring:before{content:"";width:76px;height:76px;border-radius:50%;background:#163858;position:absolute}
+    .score-ring span{position:relative;font-size:24px;font-weight:900}
+    .risk-pill{display:inline-flex;padding:6px 9px;border-radius:999px;background:rgba(86,185,199,.18);color:#bfeaf0;font-size:12px;font-weight:850}
+    .metric-list{display:grid;gap:10px}
+    .metric{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+    .metric b{font-size:15px}
+    .progress{height:8px;border-radius:999px;background:#edf2f7;overflow:hidden;margin-top:8px}
+    .progress i{display:block;height:100%;border-radius:999px;background:var(--blue)}
+    .activity{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .activity:last-child{border-bottom:0}
+    .activity-icon{width:38px;height:38px;border-radius:10px;background:#eef4ff;display:grid;place-items:center}
+    .activity b{display:block;font-size:13px;margin-bottom:3px}
+    .activity small{color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+    .stat{border:1px solid var(--line);border-radius:14px;background:white;padding:14px}
+    .stat small{color:var(--muted)}
+    .stat b{display:block;font-size:24px;margin-top:5px}
+    .bank-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}
+    .bank-nav{background:white;border:1px solid var(--line);border-radius:18px;padding:12px;height:max-content}
+    .bank-nav button{width:100%;border:0;background:transparent;text-align:right;border-radius:10px;padding:11px 12px;margin:2px 0;color:var(--muted);font-weight:800}
+    .bank-nav button.active{background:#edf4ff;color:var(--blue)}
+    .table-wrap{overflow:auto}
+    table.bank-table{width:100%;border-collapse:collapse}
+    .bank-table th,.bank-table td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:13px}
+    .bank-table th{color:var(--muted);font-size:12px}
+    .status{padding:5px 8px;border-radius:999px;font-size:11px;font-weight:850}
+    .status.good{background:#e8f7f1;color:var(--green)}
+    .status.review{background:#fff5dc;color:#9a7113}
+    .status.risk{background:#fff0f1;color:var(--red)}
+    .report-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:16px}
+    .report-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+    .chart{height:190px;display:flex;align-items:stretch;gap:10px;position:relative;padding:0 8px}
+    .chart:before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:1px solid var(--line)}
+    .bar-wrap{flex:1;height:100%;display:grid;grid-template-rows:1fr auto 1fr;position:relative}
+    .bar-wrap i{width:70%;max-width:42px;margin:auto;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--blue))}
+    .bar-wrap span{grid-row:2;z-index:1;text-align:center;font-size:10px;color:var(--muted);background:var(--card);padding:0 2px}
+    .ai-box{border-right:4px solid var(--cyan);background:#f2f9fb;padding:13px 14px;border-radius:8px;line-height:1.9}
+    .decision{display:flex;gap:8px;margin-top:12px}
+    .decision button{flex:1}
+    .secure-note{background:#edf6f4;color:#477263;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:12px;line-height:1.7}
+    .modal{position:fixed;inset:0;background:rgba(12,27,48,.42);display:none;place-items:center;padding:16px;z-index:50}
+    .modal.show{display:grid}
+    .modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(15,35,64,.2)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .close{width:36px;height:36px;border:0;border-radius:50%;background:#edf2f7}
+    .toast{position:fixed;top:88px;right:20px;background:var(--navy);color:white;border-radius:11px;padding:12px 16px;z-index:60;display:none}
+    .toast.show{display:block}
+    .hidden{display:none!important}
+    [dir="ltr"] .month-table th,[dir="ltr"] .month-table td,[dir="ltr"] .bank-table th,[dir="ltr"] .bank-table td{text-align:left}
+    [dir="ltr"] .bank-nav button{text-align:left}
+    [dir="ltr"] .ai-box{border-right:0;border-left:4px solid var(--cyan)}
+    [dir="ltr"] .toast{right:auto;left:20px}
+    @media(max-width:980px){.grid,.report-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.bank-layout{grid-template-columns:1fr}.bank-nav{display:flex;overflow:auto}.bank-nav button{width:auto;white-space:nowrap}}
+    @media(max-width:620px){.topbar{height:auto;padding:10px 12px;flex-wrap:wrap;gap:8px}.brand{font-size:17px}.stage-navigation{order:3;flex-basis:100%}.stage-navigation summary{width:max-content;margin-inline-start:auto;padding:7px 10px;font-size:12px}.top-actions{gap:6px}.role-switch button{padding:7px 8px;font-size:12px}.avatar{display:none}.layout{padding:16px 10px 50px}.welcome{align-items:center}.welcome h1{font-size:23px}.welcome .primary{font-size:12px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.step-line{width:12px}.step span{display:none}.stats{grid-template-columns:1fr 1fr}.side-stack{grid-template-columns:1fr}.score-card{order:-1}.month-table th:nth-child(4),.month-table td:nth-child(4){display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SF</span><span>Smart Finance</span></div>
+    <details class="stage-navigation">
+      <summary>مراحل الطلب</summary>
+      <nav aria-label="مراحل طلب التمويل">
+        <button type="button" data-go-step="1">المستندات</button>
+        <button type="button" data-go-step="2">البيانات</button>
+        <button type="button" data-go-step="3">المبيعات والمصروفات</button>
+        <button type="button" data-go-step="4">الإثباتات والتحليل</button>
+      </nav>
+    </details>
+    <div class="top-actions">
+      <div class="role-switch" aria-label="تغيير نوع الواجهة">
+        <button class="active" data-view="owner">صاحب مشروع</button>
+        <button data-view="bank">البنك</button>
+      </div>
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="تغيير اللغة">English</button>
+      <button class="avatar" aria-label="الحساب" onclick="openAuth()">مُ</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="view active hidden" id="ownerView">
+      <div class="welcome">
+        <div><p>نسخة MVP — المرحلة الأولى</p><h1 id="ownerTitle">بيانات مشروعك</h1></div>
+        <div>
+          <button class="primary" onclick="openAuth()">تسجيل الدخول الآمن</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <section class="card" id="inputCard">
+            <div class="stepper">
+              <div class="step active" data-step="1"><i>1</i><span>المستندات</span></div><div class="step-line"></div>
+              <div class="step" data-step="2"><i>2</i><span>البيانات</span></div><div class="step-line"></div>
+              <div class="step" data-step="3"><i>3</i><span>المبيعات والمصروفات</span></div><div class="step-line"></div>
+              <div class="step" data-step="4"><i>4</i><span>الإثباتات والتحليل</span></div>
+            </div>
+
+            <div class="form-panel" data-panel="1">
+              <div class="card-title"><h2>الأوراق المطلوبة</h2></div>
+              <div id="requiredDocuments">
+                <h3 style="margin-top:14px">الأوراق الإجبارية</h3>
+                <div class="upload-section" data-doc-section="identity">
+                  <b>هوية صاحب المشروع</b><div class="upload-zone" data-upload-trigger="identity">اضغط لرفع الهوية — PDF أو صورة</div>
+                  <input class="category-file-input" data-doc-type="identity" type="file" accept=".pdf,image/*" multiple hidden><div class="file-list" data-file-list="identity"></div>
+                </div>
+                <div class="upload-section" data-doc-section="businessProof">
+                  <b>سجل تجاري أو بطاقة ضريبية (واحد على الأقل)</b><div class="upload-zone" data-upload-trigger="businessProof">ارفع سجلًا تجاريًا أو بطاقة ضريبية</div>
+                  <input class="category-file-input" data-doc-type="businessProof" type="file" accept=".pdf,image/*" multiple hidden><div class="file-list" data-file-list="businessProof"></div>
+                </div>
+                <div class="upload-section" data-doc-section="license">
+                  <b>ترخيص النشاط</b><div class="upload-zone" data-upload-trigger="license">اضغط لرفع الترخيص — PDF أو صورة</div>
+                  <input class="category-file-input" data-doc-type="license" type="file" accept=".pdf,image/*" multiple hidden><div class="file-list" data-file-list="license"></div>
+                </div>
+              </div>
+              <div class="upload-section" data-doc-section="supplierInvoices">
+                <b>فواتير الموردين</b>
+                <div id="supplierInvoiceUploadFields"></div>
+                <button type="button" class="secondary" style="margin-top:8px" onclick="addSupplierInvoiceUploadField()"><span aria-hidden="true">+</span> <span>إضافة فاتورة أخرى</span></button>
+                <div class="file-list" data-file-list="supplierInvoices"></div>
+              </div>
+              <div id="documentRequirementMessage" class="field-error" aria-live="polite"></div>
+            </div>
+
+            <div class="form-panel hidden" data-panel="2">
+              <div class="card-title"><h2>بيانات المشروع والقرض</h2></div>
+              <form class="form-grid" id="projectForm">
+                <label>اسم المشروع<input id="projectName" value="مخبز الأمل" required></label>
+                <label>نوع النشاط
+                  <select id="businessType"><option value="bakery">مخبز ومحل أغذية</option><option value="clothing">محل ملابس</option><option value="repair">ورشة صيانة</option><option value="home-services">خدمات منزلية</option><option value="ecommerce">تجارة إلكترونية</option></select>
+                </label>
+                <label>متوسط المبيعات (جنيه)<input id="monthlySales" type="number" min="0" value="86000" required></label>
+                <label>متوسط المصروفات (جنيه)<input id="monthlyExpenses" type="number" min="0" value="61000" required></label>
+                <label>قيمة القرض المطلوبة (جنيه)<input id="loanAmount" type="number" min="1" value="150000" required></label>
+                <label>مدة السداد
+                  <select id="loanTerm"><option value="12">12 شهرًا</option><option value="24" selected>24 شهرًا</option><option value="36">36 شهرًا</option></select>
+                </label>
+                <small class="full secure-note">معدل القسط 1.2% شهريًا افتراضي للعرض فقط، وليس سعرًا أو عرضًا من البنك.</small>
+              </form>
+            </div>
+
+            <div class="form-panel hidden" data-panel="3">
+              <div class="card-title"><h2>السجل المالي</h2></div>
+              <table class="month-table">
+                <thead><tr><th>الفترة</th><th>المبيعات</th><th>المصروفات</th><th>صافي التدفق</th></tr></thead>
+                <tbody id="monthRows"></tbody>
+              </table>
+            </div>
+
+            <div class="form-panel hidden" data-panel="4">
+              <div class="card-title"><h2>ربط الحساب ورفع الدفاتر</h2></div>
+              <div class="form-grid">
+                <div>
+                  <label>محاكاة تكامل مستقبلي مع البنك الشريك
+                    <select id="bankLink"><option value="">غير مربوط — إدخال يدوي</option><option value="demo-bank">بيانات تجريبية من تكامل البنك (محاكاة)</option></select>
+                  </label>
+                  <div class="secure-note">محاكاة فقط: لا نطلب كلمة مرور أو بيانات دخول بنكية، ولا يوجد اتصال فعلي في هذا النموذج.</div>
+                </div>
+                <div class="secure-note">ارفع كل مستند في القسم المخصص له. الملفات لا تغادر هذا المتصفح ولا تُحفظ على خادم.</div>
+              </div>
+              <div class="document-check">
+                <div class="card-title"><h2>طريقة التعامل والإثبات النقدي</h2></div>
+                <div class="verification-grid">
+                  <label>طريقة التعامل
+                    <select id="paymentMode">
+                      <option value="cash">نقدي بالكامل</option>
+                      <option value="mixed">مختلط: نقدي وبنكي</option>
+                      <option value="bank">بنكي بالكامل</option>
+                    </select>
+                  </label>
+                  <label>إجمالي النقد المسجل (جنيه)<input id="cashSales" type="number" min="0" value="0"></label>
+                  <label>عدد المعاملات النقدية المسجلة<input id="cashTransactions" type="number" min="0" value="0"></label>
+                  <label>هل يوجد دفتر يومية كاش؟
+                    <select id="cashLedger"><option value="no">لا يوجد</option><option value="yes">نعم</option></select>
+                  </label>
+                  <label class="full">سبب التعامل النقدي<textarea id="cashReason" placeholder="مثال: نشاط موسمي، موردون غير مسجلين، أو ضعف القبول الإلكتروني"></textarea></label>
+                </div>
+                <div class="consent-list">
+                  <label><input id="consentBankShare" type="checkbox"> أوافق على مشاركة بياناتي ومستنداتي مع البنك لمراجعة طلب التمويل.</label>
+                  <label><input id="consentIscore" type="checkbox"> أوافق على استعلام البنك عني ائتمانيًا لدى الشركة المصرية للاستعلام الائتماني.</label>
+                </div>
+                <div id="consentRequirementMessage" class="field-error" aria-live="polite"></div>
+              </div>
+              <div id="optionalDocuments" class="document-check">
+                <h3 style="margin-top:0">أوراق اختيارية تزيد درجة الثقة</h3>
+                <div class="upload-section" data-doc-section="taxReturns">
+                  <b>الإقرارات الضريبية</b><div class="upload-zone" data-upload-trigger="taxReturns">ارفع الإقرارات الضريبية</div>
+                  <input class="category-file-input" data-doc-type="taxReturns" type="file" accept=".pdf,image/*" multiple hidden><div class="file-list" data-file-list="taxReturns"></div>
+                </div>
+                <div class="upload-section" data-doc-section="financialStatements">
+                  <b>القوائم المالية</b><div class="upload-zone" data-upload-trigger="financialStatements">ارفع القوائم المالية</div>
+                  <input class="category-file-input" data-doc-type="financialStatements" type="file" accept=".pdf,image/*" multiple hidden><div class="file-list" data-file-list="financialStatements"></div>
+                </div>
+                <div class="upload-section" data-doc-section="bankStatement">
+                  <b>كشف حساب بنكي</b><div class="upload-zone" data-upload-trigger="bankStatement">ارفع كشف الحساب</div>
+                  <input class="category-file-input" data-doc-type="bankStatement" type="file" accept=".pdf,image/*" multiple hidden><div class="file-list" data-file-list="bankStatement"></div>
+                </div>
+                <div class="upload-section" data-doc-section="cashLedger">
+                  <b>دفتر الكاش</b><div class="upload-zone" data-upload-trigger="cashLedger">ارفع دفتر الكاش</div>
+                  <input class="category-file-input" data-doc-type="cashLedger" type="file" accept=".pdf,image/*" multiple hidden><div class="file-list" data-file-list="cashLedger"></div>
+                </div>
+              </div>
+              <div class="document-check">
+                <div class="card-title"><h2>بيانات الفاتورة للتحقق</h2></div>
+                <div id="invoiceVerificationRecords"></div>
+                <button type="button" class="secondary" style="margin-top:8px" onclick="addInvoiceVerificationRecord()"><span aria-hidden="true">+</span> <span>إضافة بيانات فاتورة أخرى</span></button>
+                <div class="form-actions" style="margin-top:10px">
+                  <button type="button" class="secondary" onclick="verifyDocuments()">فحص المستندات والفواتير</button>
+                </div>
+                <div id="documentVerificationSummary" class="secure-note" style="margin-top:10px">
+                  لم يتم التحقق بعد. الفحص المحلي لا يثبت أصالة الفاتورة قانونيًا.
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="secondary hidden" id="prevBtn" onclick="changeStep(-1)">السابق</button>
+              <button class="primary" id="nextBtn" onclick="changeStep(1)">التالي</button>
+            </div>
+          </section>
+
+          <section class="card hidden" id="reportCard" style="margin-top:16px">
+            <div class="report-head">
+              <div><small style="color:var(--muted)">تقرير الذكاء الاصطناعي</small><h2><span id="reportProjectName">تقرير المشروع</span><span id="reportSuffix"> — تقرير الائتمان</span></h2></div>
+              <span class="risk-pill" id="reportStatus">جاهز للمراجعة</span>
+            </div>
+            <div class="report-grid">
+              <div>
+                <div class="card-title"><h2>اتجاه التدفق</h2></div>
+                <div class="chart" id="reportChart"></div>
+              </div>
+              <div>
+                <div class="card-title"><h2>ملخص التحليل</h2></div>
+                <div class="ai-box" id="aiSummary"></div>
+                <div class="metric-list" style="margin-top:12px">
+                  <div class="metric"><span>هامش الربح</span><b id="marginMetric">0%</b></div>
+                  <div class="metric"><span>الالتزام التقديري الشهري</span><b id="paymentMetric">0 ج</b></div>
+                  <div class="metric"><span>صافي التدفق بعد القرض</span><b id="remainingMetric">0 ج</b></div>
+                </div>
+              </div>
+              <div class="score-pair">
+                <div class="score-chip">درجة الجاهزية للتمويل<b id="reportReadinessScore">--/100</b></div>
+                <div class="score-chip">درجة الثقة في البيانات<b id="reportConfidenceScore">--/100</b></div>
+              </div>
+              <div class="secure-note">هذا التقرير أداة مساعدة للتقييم فقط وليس قرارًا ائتمانيًا. القرار النهائي والتحقق من المستندات من مسؤولية البنك.</div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-stack">
+          <div class="owner-insights hidden" id="ownerInsights">
+            <section class="card score-card">
+              <div class="score-top">
+                <div><small>درجة الجاهزية للتمويل</small><h2 style="margin-top:6px" id="scoreLabel">تحت المعالجة</h2></div>
+                <div class="score-ring" id="scoreRing"><span id="scoreNumber">--</span></div>
+              </div>
+              <div class="progress" style="background:rgba(255,255,255,.12);margin-top:14px"><i id="scoreProgress" style="width:0%;background:var(--cyan)"></i></div>
+            </section>
+            <section class="card confidence-card">
+              <div class="card-title"><h2>درجة الثقة في البيانات</h2><b id="confidenceNumber">--/100</b></div>
+              <div class="secure-note" id="confidenceSummary">تُحسب منفصلة عن الجاهزية، ولا تعني إثبات صحة البيانات.</div>
+            </section>
+
+            <section class="card">
+              <div class="card-title"><h2>مؤشرات المشروع</h2></div>
+              <div class="metric-list">
+                <div class="metric"><span>متوسط المبيعات</span><b id="avgSales">0 ج</b></div>
+                <div class="metric"><span>متوسط المصروفات</span><b id="avgExpenses">0 ج</b></div>
+                <div class="metric"><span>صافي التدفق</span><b id="netFlow">0 ج</b></div>
+                <div class="metric"><span>نسبة تغطية الدفعة</span><b id="coverage">0×</b></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title"><h2>آخر التحديثات</h2></div>
+              <div id="ownerUpdates">
+                <div class="activity"><div class="activity-icon">✓</div><div><b>تم حفظ المسودة</b><small>يمكنك تعديلها في أي وقت</small></div></div>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="bankView">
+      <div class="welcome">
+        <div><p>لوحة البنك — محاكاة تجريبية، لا توجد صلاحيات أو بيانات مشتركة فعلية</p><h1>طلبات التمويل</h1></div>
+        <button class="primary" onclick="generateBankRow()">إدخال طلب تجريبي</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>إجمالي الطلبات</small><b id="bankTotal">3</b></div>
+        <div class="stat"><small>قيد المراجعة</small><b id="bankReview">2</b></div>
+        <div class="stat"><small>الموافق عليها</small><b id="bankApproved">1</b></div>
+        <div class="stat"><small>قيمة الطلبات</small><b id="bankValue">425 ألف</b></div>
+      </div>
+      <div class="bank-layout">
+        <aside class="bank-nav">
+          <button class="active" data-filter="all">كل الطلبات</button>
+          <button data-filter="review">قيد المراجعة</button>
+          <button data-filter="approved">المقبولة</button>
+          <button data-filter="rejected">المرفوضة</button>
+        </aside>
+        <section class="card">
+          <div class="card-title"><h2>قائمة المشاريع</h2><input id="bankSearch" placeholder="ابحث باسم المشروع..." style="width:220px;margin:0"></div>
+          <div class="table-wrap">
+            <table class="bank-table">
+              <thead><tr><th>المشروع</th><th>النشاط</th><th>قيمة القرض</th><th>الدرجة</th><th>المخاطر</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+              <tbody id="bankRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="authTitle">تسجيل الدخول</h2><button class="language-toggle" id="languageToggleAuth" type="button">English</button></div>
+      <form class="form-grid" id="loginForm">
+        <label class="full">رقم الهاتف<input id="loginPhone" required inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف المسجل"></label>
+        <label class="full">كلمة المرور<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور"></label>
+        <button class="primary full" type="submit">دخول</button>
+      </form>
+      <div id="createAccountPrompt" style="text-align:center;margin:15px 0 8px;color:var(--muted)">
+        ليس لديك حساب؟ <button class="link-btn" id="showRegister" type="button">إنشاء حساب جديد</button>
+      </div>
+      <form class="form-grid hidden" id="registerForm">
+        <label class="full">الاسم الرباعي<input id="fullName" required autocomplete="name" placeholder="اكتب اسمًا تجريبيًا"></label>
+        <label>رقم الهاتف<input id="phone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+        <label>الرقم القومي<input id="nationalId" required inputmode="numeric" autocomplete="off" placeholder="رقم تجريبي فقط"></label>
+        <label class="full">كلمة المرور<input id="registerPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"></label>
+        <button class="primary full" type="submit">إنشاء الحساب والدخول</button>
+      </form>
+      <div class="secure-note">نسخة تجريبية فقط: استخدم بيانات وهمية. لا يوجد تحقق هوية حقيقي ولا يتم إرسال بيانات تسجيل الدخول أو الهوية أو حفظها.</div>
+      <button class="link-btn hidden" id="backToLogin" type="button" style="width:100%;margin-top:12px">العودة لتسجيل الدخول</button>
+    </div>
+  </div>
+
+  <div class="modal" id="connectModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2>محاكاة تكامل مع بنك شريك؟</h2><div class="top-actions"><button class="language-toggle" id="languageToggleConnect" type="button">English</button><button class="close" onclick="continueToOwner()">×</button></div></div>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:12px">هذه الخطوة اختيارية. يمكنك إضافة بياناتك المالية يدويًا بدلًا من ربط حساب.</p>
+      <label>اختر مزودًا تجريبيًا (اختياري)
+        <select id="connectProvider">
+          <option value="">عدم الربط الآن</option>
+          <option value="bank">محاكاة تكامل البنك الشريك (بيانات تجريبية)</option>
+          <option value="wallet">محاكاة محفظة إلكترونية (بيانات تجريبية)</option>
+        </select>
+      </label>
+      <div class="secure-note">محاكاة فقط: لا نطلب كلمة مرور أو بيانات دخول بنكية، ولا يوجد اتصال فعلي في هذا النموذج.</div>
+      <div class="form-actions">
+        <button class="secondary" onclick="continueToOwner()">تخطي الآن</button>
+        <button class="primary" onclick="connectDemoAccount()">ربط تجريبي</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="bankReportModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2>تفاصيل التقرير الائتماني</h2><button class="close" onclick="closeModal()">×</button></div>
+      <div id="bankReportDetail"></div>
+      <label style="display:block;margin-top:12px">سبب القرار<textarea id="bankDecisionReason" placeholder="اكتب سبب الاعتماد أو الرفض"></textarea></label>
+      <div class="decision">
+        <button class="danger" onclick="bankDecision('مرفوض')">رفض الطلب</button>
+        <button class="primary" onclick="bankDecision('موافقة')">اعتماد الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentStep = 1;
+    let latestReport = null;
+    let selectedBankRow = null;
+    let uploadedDocuments = [];
+    let invoiceUploadFieldCount=1;
+    let invoiceVerificationFieldCount=1;
+    const REQUIRED_DOCUMENT_TYPES=["identity","businessProof","license"];
+    const OPTIONAL_DOCUMENT_TYPES=["taxReturns","financialStatements","bankStatement","cashLedger","supplierInvoices"];
+    const DOCUMENT_LABELS={
+      identity:"هوية صاحب المشروع",businessProof:"سجل تجاري أو بطاقة ضريبية",license:"ترخيص النشاط",
+      taxReturns:"الإقرارات الضريبية",financialStatements:"القوائم المالية",bankStatement:"كشف حساب بنكي",
+      cashLedger:"دفتر الكاش",supplierInvoices:"فواتير الموردين"
+    };
+    let documentVerification = null;
+    let monthlyTableEdited=false;
+    let bankFeedLoaded=false;
+    let language = localStorage.getItem("smartFinanceLanguage") || "ar";
+    const DEMO_MONTHLY_INTEREST_RATE=0.012; // Assumed monthly rate for display only; not a bank offer.
+    function escapeHTML(value){
+      return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+    }
+    const previousMonths=localStorage.getItem("smartFinanceMonths")||localStorage.getItem("muqayyimMonths");
+    const previousBankRows=localStorage.getItem("smartFinanceBankRows")||localStorage.getItem("muqayyimBankRows");
+    monthlyTableEdited=localStorage.getItem("smartFinanceMonthsEdited")==="true";
+    if(!localStorage.getItem("smartFinanceMonths")&&previousMonths)localStorage.setItem("smartFinanceMonths",previousMonths);
+    if(!localStorage.getItem("smartFinanceBankRows")&&previousBankRows)localStorage.setItem("smartFinanceBankRows",previousBankRows);
+    localStorage.removeItem("muqayyimMonths");
+    localStorage.removeItem("muqayyimBankRows");
+    const translations = {
+      "تمويل المشروعات الصغيرة":"Small Business Finance",
+      "تغيير نوع الواجهة":"Switch interface",
+      "صاحب مشروع":"Business Owner",
+      "صاحب المشروع":"Business Owner",
+      "البنك":"Bank",
+      "كل الطلبات":"All Applications",
+      "المقبولة":"Approved",
+      "مقبولة":"Approved",
+      "الحساب":"Account",
+      "نسخة MVP — المرحلة الأولى":"MVP — Phase 1",
+      "بيانات مشروعك":"Your Business Details",
+      "تسجيل الدخول الآمن":"Secure Sign In",
+      "تسجيل الدخول":"Sign In",
+      "دخول":"Sign In",
+      "ليس لديك حساب؟":"Don't have an account?",
+      "إنشاء حساب جديد":"Create a New Account",
+      "العودة لتسجيل الدخول":"Back to Sign In",
+      "رقم الهاتف المسجل":"Registered phone number",
+      "كلمة المرور":"Password",
+      "أدخل رقم هاتف مصري صحيحًا":"Enter a valid 11-digit Egyptian mobile number",
+      "أدخل رقمًا قوميًّا من 14 رقمًا":"Enter a 14-digit national ID",
+      "أدخل كلمة المرور":"Enter your password",
+      "8 أحرف على الأقل":"At least 8 characters",
+      "إنشاء حساب تجريبي":"Create Demo Account",
+      "الاسم الرباعي":"Full Name",
+      "اكتب اسمًا تجريبيًا":"Enter a demo name",
+      "رقم تجريبي فقط":"Demo number only",
+      "إنشاء الحساب والدخول":"Create Account & Continue",
+      "نسخة تجريبية فقط: استخدم بيانات وهمية. لا يوجد تحقق هوية حقيقي ولا يتم إرسال بيانات تسجيل الدخول أو الهوية أو حفظها.":"Demo only: Use fictional data. Identity is not verified, and sign-in or identity details are not transmitted or stored.",
+      "ربط حساب بنكي أو محفظة؟":"Connect a Bank Account or Wallet?",
+      "محاكاة تكامل مع بنك شريك؟":"Simulate an integration with a partner bank?",
+      "محاكاة تكامل البنك الشريك (بيانات تجريبية)":"Partner bank integration simulation (demo data)",
+      "محاكاة محفظة إلكترونية (بيانات تجريبية)":"E-wallet simulation (demo data)",
+      "لوحة البنك — محاكاة تجريبية، لا توجد صلاحيات أو بيانات مشتركة فعلية":"Bank dashboard — demo simulation; no real permissions or shared data",
+      "هذه الخطوة اختيارية. يمكنك إضافة بياناتك المالية يدويًا بدلًا من ربط حساب.":"This step is optional. You can enter your financial records manually instead.",
+      "اختر مزودًا تجريبيًا (اختياري)":"Choose a demo provider (optional)",
+      "عدم الربط الآن":"Skip linking for now",
+      "حساب بنكي تجريبي":"Demo bank account",
+      "محفظة إلكترونية تجريبية":"Demo e-wallet",
+      "لا تربط حسابًا حقيقيًا في هذه النسخة. الربط الفعلي يتطلب موافقة صريحة واتصالًا آمنًا بمزود الخدمة.":"Do not link a real account in this version. Real integrations require explicit consent and a secure provider connection.",
+      "تخطي الآن":"Skip for now",
+      "ربط تجريبي":"Connect Demo Account",
+      "اختر حسابًا تجريبيًا أو تخط هذه الخطوة":"Choose a demo account or skip this step",
+      "تم الربط التجريبي بنجاح":"Demo account connected",
+      "— تقرير الائتمان":"— Credit Report",
+      "السجلات الشهرية تظهر قدرة مناسبة على السداد، مع التوصية بمراجعة الطلب وفق سياسات البنك.":"Monthly records indicate a suitable repayment capacity. Review the application according to the bank's policies.",
+      "يوصى بمراجعة المصروفات أو خفض مبلغ التمويل قبل اعتماد الطلب.":"Consider reviewing expenses or reducing the loan amount before approval.",
+      "السجلات مقبولة للمراجعة، ويُنصح بفحص تقلبات التدفق وإثباتات النشاط.":"The records are suitable for review. Check cash-flow fluctuations and supporting business documents.",
+      "مرحبًا، ":"Welcome, ",
+      "نشاط آخر":"Other business",
+      "البيانات":"Details",
+      "المبيعات والمصروفات":"Sales & Expenses",
+      "الإثباتات والتحليل":"Evidence & Analysis",
+      "بيانات المشروع والقرض":"Business & Loan Details",
+      "اسم المشروع":"Business Name",
+      "نوع النشاط":"Business Type",
+      "مخبز ومحل أغذية":"Bakery & Food Shop",
+      "محل ملابس":"Clothing Store",
+      "ورشة صيانة":"Repair Workshop",
+      "خدمات منزلية":"Home Services",
+      "تجارة إلكترونية":"E-commerce",
+      "متوسط المبيعات (جنيه)":"Average Sales (EGP)",
+      "متوسط المصروفات (جنيه)":"Average Expenses (EGP)",
+      "قيمة القرض المطلوبة (جنيه)":"Requested Loan (EGP)",
+      "مدة السداد":"Repayment Term",
+      "12 شهرًا":"12 months",
+      "24 شهرًا":"24 months",
+      "36 شهرًا":"36 months",
+      "المستندات":"Documents",
+      "الأوراق المطلوبة":"Required documents",
+      "السجل المالي":"Financial Records",
+      "الفترة":"Period",
+      "المبيعات":"Sales",
+      "المصروفات":"Expenses",
+      "صافي التدفق":"Net Cash Flow",
+      "ربط الحساب ورفع الدفاتر":"Connect Account & Upload Records",
+      "معدل القسط 1.2% شهريًا افتراضي للعرض فقط، وليس سعرًا أو عرضًا من البنك.":"The 1.2% monthly installment rate is assumed for display only; it is not a bank rate or offer.",
+      "محاكاة تكامل مستقبلي مع البنك الشريك":"Simulate a future integration with a partner bank",
+      "غير مربوط — إدخال يدوي":"Not connected — enter data manually",
+      "بيانات تجريبية من تكامل البنك (محاكاة)":"Demo data from bank integration (simulation)",
+      "محاكاة فقط: لا نطلب كلمة مرور أو بيانات دخول بنكية، ولا يوجد اتصال فعلي في هذا النموذج.":"Simulation only: We never request a bank password or credentials, and this prototype has no live connection.",
+      "ارفع كل مستند في القسم المخصص له. الملفات لا تغادر هذا المتصفح ولا تُحفظ على خادم.":"Upload each document in its own section. Files stay in this browser and are not saved to a server.",
+      "الأوراق الإجبارية":"Required documents",
+      "هوية صاحب المشروع":"Business owner identity",
+      "سجل تجاري أو بطاقة ضريبية (واحد على الأقل)":"Commercial register or tax card (at least one)",
+      "ترخيص النشاط":"Business license",
+      "اضغط لرفع الهوية — PDF أو صورة":"Upload identity — PDF or image",
+      "PDF أو صورة":"PDF or image",
+      "ارفع سجلًا تجاريًا أو بطاقة ضريبية":"Upload commercial register or tax card",
+      "اضغط لرفع الترخيص — PDF أو صورة":"Upload license — PDF or image",
+      "أوراق اختيارية تزيد درجة الثقة":"Optional documents increase data confidence",
+      "الإقرارات الضريبية":"Tax returns",
+      "القوائم المالية":"Financial statements",
+      "كشف حساب بنكي":"Bank statement",
+      "دفتر الكاش":"Cash ledger",
+      "فواتير الموردين":"Supplier invoices",
+      "ارفع الإقرارات الضريبية":"Upload tax returns",
+      "ارفع القوائم المالية":"Upload financial statements",
+      "ارفع كشف الحساب":"Upload bank statement",
+      "ارفع دفتر الكاش":"Upload cash ledger",
+      "ارفع فواتير الموردين":"Upload supplier invoices",
+      "درجة الثقة في البيانات":"Data confidence score",
+      "تُحسب منفصلة عن الجاهزية، ولا تعني إثبات صحة البيانات.":"Calculated separately from readiness; it does not prove the data is true.",
+      "تعكس اكتمال وتوافق المصادر؛ لا تثبت صحة الأوراق أو صحة المعاملات.":"Reflects source completeness and consistency; it does not prove documents or transactions are genuine.",
+      "درجة الجاهزية للتمويل":"Financing readiness score",
+      "أوافق على مشاركة بياناتي ومستنداتي مع البنك لمراجعة طلب التمويل.":"I agree to share my data and documents with the bank to review my financing application.",
+      "أوافق على استعلام البنك عني ائتمانيًا لدى الشركة المصرية للاستعلام الائتماني.":"I agree to the bank making a credit inquiry about me with the Egyptian Credit Bureau (i-Score).",
+      "بيانات مكتملة — لم يتم التحقق رسميًا":"Data complete — not officially verified",
+      "يرجى استكمال الأوراق الإجبارية:":"Please upload the required documents:",
+      "سجل تجاري أو بطاقة ضريبية":"Commercial register or tax card",
+      "نتيجة الفحص:":"Check result:",
+      "حالة فحص المستندات:":"Document check status:",
+      "طريقة التعامل:":"Payment method:",
+      "موثّق من المصدر":"Verified at source",
+      "متقاطع مع مصدر آخر":"Cross-checked with another source",
+      "مُعلن من صاحب المشروع فقط":"Declared by business owner only",
+      "مصادر البيانات ومستوى التوثيق":"Data sources and verification level",
+      "المصدر":"Source",
+      "مستوى التوثيق":"Verification level",
+      "نقاط تحتاج معاينة ميدانية":"Items requiring field inspection",
+      "لا توجد تناقضات آلية محددة؛ التحقق المستقل يظل من مسؤولية البنك.":"No automated discrepancies identified; independent verification remains the bank's responsibility.",
+      "تقرير أداة مساعدة وليس قرارًا ائتمانيًا. القرار النهائي والتحقق للبنك.":"This report is an assessment aid, not a credit decision. The bank is responsible for final decisions and verification.",
+      "درجة الجاهزية":"Readiness score",
+      "تصنيف المخاطر":"Risk classification",
+      "الجاهزية":"Readiness",
+      "الثقة":"Confidence",
+      "ملف مكرر يحتاج مراجعة":"Duplicate file requires review",
+      "تعامل نقدي بدون دفتر كاش":"Cash-only activity without a cash ledger",
+      "هناك أوراق إجبارية ناقصة":"Required documents are missing",
+      "توجد حقول فاتورة ناقصة أو لم تُراجع":"Invoice fields are missing or have not been reviewed",
+      "لم يتم التحقق من المستندات رسميًا":"Documents have not been officially verified",
+      "موافقة مشاركة البيانات مع البنك":"Consent to share data with the bank",
+      "موافقة الاستعلام الائتماني":"Consent to credit inquiry",
+      "سبب القرار":"Decision reason",
+      "تأكيد القرار":"Confirm decision",
+      "سبب القرار مطلوب":"A decision reason is required",
+      "تم إلغاء القرار":"Decision cancelled",
+      "يرجى استكمال الأوراق الإجبارية: ":"Please upload the required documents: ",
+      "يرجى الموافقة على مشاركة البيانات والاستعلام الائتماني قبل الإرسال.":"Please consent to data sharing and the credit inquiry before submission.",
+      "لا يوجد تكامل بنكي فعلي في هذا النموذج":"This prototype has no live bank integration",
+      "ملف":"File",
+      "فحص تقني أولي":"Initial technical check",
+      "ملف مكرر":"Duplicate file",
+      "توقيع غير صحيح":"Invalid file signature",
+      "لم يتم رفع مستند":"No document uploaded",
+      "سليم تقنيًا فقط — غير موثّق رسميًا":"Technically valid only — not officially verified",
+      "فحص مالي إضافي مطلوب":"Additional financial review required",
+      "يتطلب مراجعة بشرية":"Requires human review",
+      "بيانات الفاتورة":"Invoice data",
+      "المبيعات الشهرية":"Monthly sales",
+      "إضافة فاتورة أخرى":"Add another invoice",
+      "إضافة بيانات فاتورة أخرى":"Add another invoice record",
+      "اضغط لاختيار فاتورة المورد":"Choose a supplier invoice",
+      "بيانات الفاتورة للتحقق":"Invoice details for verification",
+      "رقم الفاتورة":"Invoice number",
+      "الرقم الضريبي للبائع أو المورد":"Supplier tax ID",
+      "تاريخ الفاتورة":"Invoice date",
+      "إجمالي الفاتورة (جنيه)":"Invoice total (EGP)",
+      "رقم مرجع الفحص الضريبي أو رمز التحقق (اختياري)":"Tax check reference or verification code (optional)",
+      "مثال: INV-2026-00431":"e.g. INV-2026-00431",
+      "الرقم المسجل رسميًا":"Officially registered number",
+      "UUID / QR reference / رقم الإيصال الإلكتروني":"UUID / QR reference / e-receipt number",
+      "فاتورة رقم":"Invoice",
+      "تكامل البنك التجريبي":"Demo bank integration",
+      "السجل التجاري أو البطاقة الضريبية":"Commercial register or tax card",
+      "بيانات الهوية":"Identity data",
+      "الترخيص":"License",
+      "الإقرارات المالية":"Tax returns",
+      "كشف الحساب المرفوع":"Uploaded bank statement",
+      "فواتير المشتريات":"Purchase invoices",
+      "معاينة ميدانية مطلوبة":"Field inspection required",
+      "ملف مكرر أو بصيغة غير متوقعة":"Duplicate file or unexpected file format",
+      "اسم الملف":"File name",
+      "نوع المستند":"Document type",
+      "حالة الفحص":"Check status",
+      "مستند آخر":"Other document",
+      "PDF صالح":"Valid PDF signature",
+      "توقيع PDF غير صالح":"Invalid PDF signature",
+      "صورة JPG صالحة":"Valid JPG image",
+      "صورة PNG صالحة":"Valid PNG image",
+      "نوع الصورة مدعوم؛ يلزم فحص ميداني":"Image type accepted; manual review may be needed",
+      "نوع ملف غير مدعوم للتحقق":"Unsupported file type for checking",
+      "يرجى رفع PDF أو صورة فقط":"Please upload only a PDF or image",
+      "تم فحص المستندات تجريبيًا":"Demo document check complete",
+      "تم رفع الملفات. الفحص المحلي لا يثبت الأصالة رسميًا.":"Files uploaded. Local checks do not officially verify authenticity.",
+      "قيمة الفاتورة":"Invoice amount",
+      "مبيعات مسجلة بالدفتر":"Sales recorded in ledger",
+      "طريقة التعامل":"Payment method",
+      "نقدي بالكامل":"Cash only",
+      "مختلط: نقدي وبنكي":"Mixed: cash and bank",
+      "بنكي بالكامل":"Bank only",
+      "وجود دفتر يومية كاش؟":"Cash ledger available?",
+      "هل يوجد دفتر يومية كاش؟":"Cash ledger available?",
+      "نعم":"Yes",
+      "لا يوجد":"Not available",
+      "إجمالي النقد المسجل:":"Cash recorded:",
+      "عدد المعاملات النقدية:":"Cash transaction count:",
+      "حالة دفتر الكاش:":"Cash ledger status:",
+      "لم يتم إدخال معلومات":"No information entered",
+      "فحص المستندات والفواتير":"Check documents and invoices",
+      "نتيجة الفحص":"Check result",
+      "يتم حساب بصمة SHA-256 لكل ملف، وفحص بيانات الحقول وصحة توقيع الصيغة وعدم تكرار الملف. لا يثبت هذا الفحص أصالة المستند رسميًا؛ يلزم التحقق من جهة الضرائب أو البائع وتأكيد حركة الدفع.":"A SHA-256 fingerprint is calculated for each file, and invoice fields, file signatures, and duplicates are checked. This does not officially verify authenticity; confirmation from the tax authority or supplier and payment evidence are still required.",
+      "حالة فحص المستندات":"Document check status",
+      "لا يثبت الفحص المحلي أصالة المستند رسميًا.":"Local checks do not officially prove document authenticity.",
+      "هل تريد تأكيد القرار؟":"Confirm this decision?",
+      "كيلوبايت":"KB",
+      "لم يتم التحقق رسميًا":"Not officially verified",
+      "التقرير أداة مساعدة للتقييم وليس قرارًا ائتمانيًا، والقرار النهائي والتحقق للبنك.":"This report is an assessment aid, not a credit decision. The bank makes the final decision and verifies the data.",
+      "هذا التقرير أداة مساعدة للتقييم فقط وليس قرارًا ائتمانيًا. القرار النهائي والتحقق من المستندات من مسؤولية البنك.":"This report is for assessment support only, not a credit decision. The bank is responsible for the final decision and document verification.",
+      "لم يتم رفع فواتير للتحقق":"No invoices were uploaded for checking",
+      "إزالة":"Remove",
+      "المستندات المرفوعة":"Uploaded documents",
+      "معاينة ميدانية":"Field inspection",
+      "افتراضي للعرض فقط":"Assumed for display only",
+      "بيانات تجريبية متعارضة":"Conflicting demo data",
+      "بيانات تجريبية قوية":"Strong demo data",
+      "تعامل نقدي بدون دفتر يومية":"Cash activity without a daily cash ledger",
+      "دفتر الكاش موجود لكن بيانات المعاملات غير مكتملة":"Cash ledger exists, but transaction data is incomplete",
+      "تعامل مختلط يحتاج دفتر كاش وإثباتات بنكية":"Mixed activity requires a cash ledger and bank evidence",
+      "إثبات نقدي مدعوم":"Cash activity has supporting records",
+      "إثباتات متوازنة — مراجعة عادية":"Balanced evidence — routine review",
+      "دليل غير مكتمل أو متعارض — مراجعة ميدانية أو بشرية":"Incomplete or conflicting evidence — human or field review",
+      "إثباتات متقاطعة ومتطابقة جزئيًا":"Cross-checked and partially consistent evidence",
+      "اكتب سبب الاعتماد أو الرفض":"Enter the reason for approval or rejection",
+      "السابق":"Back",
+      "التالي":"Next",
+      "تحليل وإرسال للبنك":"Analyze & Send to Bank",
+      "تقرير الذكاء الاصطناعي":"AI Analysis Report",
+      "تقرير المشروع":"Business Report",
+      "جاهز للمراجعة":"Ready for Review",
+      "اتجاه التدفق":"Cash Flow Trend",
+      "ملخص التحليل":"Analysis Summary",
+      "هامش الربح":"Profit Margin",
+      "الالتزام التقديري الشهري":"Estimated Monthly Payment",
+      "صافي التدفق بعد القرض":"Cash Flow After Loan",
+      "تحت المعالجة":"Not Yet Analyzed",
+      "مؤشرات المشروع":"Business Metrics",
+      "متوسط المبيعات":"Average Sales",
+      "متوسط المصروفات":"Average Expenses",
+      "نسبة تغطية الدفعة":"Payment Coverage Ratio",
+      "آخر التحديثات":"Recent Updates",
+      "تم حفظ المسودة":"Draft Saved",
+      "يمكنك تعديلها في أي وقت":"You can edit it at any time",
+      "لوحة موظف التقييم الائتماني":"Credit Assessment Dashboard",
+      "طلبات التمويل":"Loan Applications",
+      "إدخال طلب تجريبي":"Add Demo Application",
+      "إجمالي الطلبات":"Total Applications",
+      "قيد المراجعة":"Under Review",
+      "الموافق عليها":"Approved",
+      "قيمة الطلبات":"Total Requested",
+      "الطلبات الواردة":"Incoming Applications",
+      "المرفوضة":"Declined",
+      "قائمة المشاريع":"Businesses",
+      "ابحث باسم المشروع...":"Search by business name...",
+      "المشروع":"Business",
+      "قيمة القرض":"Loan Amount",
+      "الدرجة":"Score",
+      "المخاطر":"Risk",
+      "الحالة":"Status",
+      "الإجراء":"Action",
+      "رقم الهاتف":"Phone Number",
+      "الرقم القومي":"National ID",
+      "للتحقق فقط":"For verification only",
+      "بيانات بطاقة أو حساب بنكي للدفع فقط":"Card or bank account for payments only",
+      "آخر 4 أرقام — لا تدخل الرقم كاملاً في التجربة":"Last 4 digits — do not enter the full number in this demo",
+      "متابعة للتحقق التجريبي":"Continue with Demo Verification",
+      "تنبيه: لا تستخدم بيانات حقيقية. النسخة التجريبية لا ترسل البيانات ولا تخزنها خارج جلسة الصفحة.":"Please do not use real personal data. This demo does not transmit data or store it beyond this browser session.",
+      "تفاصيل التقرير الائتماني":"Credit Report Details",
+      "رفض الطلب":"Decline Application",
+      "اعتماد الطلب":"Approve Application",
+      "جاهز بقوة":"Strong Readiness",
+      "مقبول للمراجعة":"Suitable for Review",
+      "يحتاج دعمًا":"Needs Improvement",
+      "منخفض":"Low",
+      "متوسط":"Medium",
+      "مرتفع":"High",
+      "المؤشرات المالية جيدة — بانتظار قرار البنك":"Financial indicators look positive — awaiting the bank's decision",
+      "المؤشرات المالية تحتاج مراجعة — بانتظار قرار البنك":"Financial indicators need review — awaiting the bank's decision",
+      "المؤشرات المالية مرتفعة المخاطر — بانتظار قرار البنك":"Financial indicators indicate higher risk — awaiting the bank's decision",
+      "تم إنشاء تقرير تجريبي (غير مرسل فعليًا)":"Demo report created (not actually sent)",
+      "تم إنشاء التقرير محليًا في النموذج التجريبي — لم يُرسل فعليًا":"Report generated locally in the demo; it was not actually sent",
+      "مخاطر مرتفعة":"High Risk",
+      "مرفوض":"Declined",
+      "موافقة":"Approved",
+      "عرض التقرير":"View Report",
+      "تم اعتماد الطلب":"Application approved",
+      "تم رفض الطلب":"Application declined",
+      "قم بتحليل مشروع من واجهة صاحب المشروع أولًا":"Analyze a business from the owner view first",
+      "تمت إضافة الطلب التجريبي":"Demo application added",
+      "تم التحقق التجريبي بنجاح":"Demo verification complete",
+      "تم الرفع تجريبيًا":"Uploaded in demo mode",
+      "إعادة التحليل":"Analyze Again",
+      "ألف":"K",
+      "ج":"EGP",
+      "يوليو":"Jul",
+      "أغسطس":"Aug",
+      "سبتمبر":"Sep",
+      "أكتوبر":"Oct",
+      "نوفمبر":"Nov",
+      "ديسمبر":"Dec"
+      ,"يول":"Jul","أغ":"Aug","سبت":"Sep","أكت":"Oct","نوف":"Nov","ديس":"Dec"
+    };
+
+    function t(arabicText){
+      return language==="en"?(translations[arabicText]||arabicText):arabicText;
+    }
+
+    function applyLanguage(){
+      const root=document.documentElement;
+      root.lang=language;
+      root.dir=language==="ar"?"rtl":"ltr";
+      document.title=language==="ar"?"Smart Finance | تمويل المشروعات الصغيرة":"Smart Finance | Small Business Finance";
+      document.querySelectorAll("body *").forEach(element=>{
+        Array.from(element.childNodes).forEach(node=>{
+          if(node.nodeType!==Node.TEXT_NODE)return;
+          if(node.__arabicText===undefined)node.__arabicText=node.nodeValue;
+          const original=node.__arabicText;
+          const trimmed=original.trim();
+          if(!trimmed)return;
+          const translated=t(trimmed);
+          if(translated!==trimmed){
+            const start=original.match(/^\s*/)[0],end=original.match(/\s*$/)[0];
+            node.nodeValue=start+translated+end;
+          }else node.nodeValue=original;
+        });
+      });
+      const attributes={
+        "aria-label":{
+          "تغيير نوع الواجهة":"Switch interface",
+          "الحساب":"Account",
+          "تغيير اللغة":"Change language"
+        },
+        placeholder:{
+          "ابحث باسم المشروع...":"Search by business name...",
+          "اكتب اسمًا تجريبيًا":"Enter a demo name",
+          "رقم تجريبي فقط":"Demo number only",
+          "رقم الهاتف المسجل":"Registered phone number",
+          "أدخل كلمة المرور":"Enter your password",
+          "8 أحرف على الأقل":"At least 8 characters",
+          "اسم المستخدم":"Your name",
+          "01XXXXXXXXX":"01XXXXXXXXX",
+          "للتحقق فقط":"For verification only",
+          "آخر 4 أرقام — لا تدخل الرقم كاملاً في التجربة":"Last 4 digits — do not enter the full number in this demo"
+        }
+      };
+      Object.keys(attributes).forEach(attribute=>{
+        document.querySelectorAll("["+attribute+"]").forEach(element=>{
+          if(element["__arabic_"+attribute]===undefined)element["__arabic_"+attribute]=element.getAttribute(attribute);
+          const original=element["__arabic_"+attribute];
+          element.setAttribute(attribute,language==="en"?(attributes[attribute][original]||t(original)):original);
+        });
+      });
+      document.getElementById("languageToggle").textContent=language==="ar"?"English":"العربية";
+      document.getElementById("languageToggle").setAttribute("aria-label",language==="ar"?"Switch to English":"التبديل إلى العربية");
+      ["languageToggleAuth","languageToggleConnect"].forEach(id=>{
+        document.getElementById(id).textContent=language==="ar"?"English":"العربية";
+      });
+      document.getElementById("toast").style.right=language==="ar"?"20px":"auto";
+      document.getElementById("toast").style.left=language==="ar"?"auto":"20px";
+      updateOwnerTitle();
+    }
+
+    const defaultMonths = [
+      ["يوليو",72000,52000],["أغسطس",78000,56000],["سبتمبر",74000,54000],
+      ["أكتوبر",84000,59000],["نوفمبر",82000,60000],["ديسمبر",86000,61000]
+    ];
+    let months = JSON.parse(localStorage.getItem("smartFinanceMonths") || "null") || defaultMonths;
+    let bankRows = JSON.parse(localStorage.getItem("smartFinanceBankRows") || "null") || [
+      {name:"مخبز الأمل",type:"مخبز ومحل أغذية",loan:150000,score:78,status:"قيد المراجعة",risk:"متوسط"},
+      {name:"ورشة النور",type:"ورشة صيانة",loan:95000,score:69,status:"قيد المراجعة",risk:"متوسط"},
+      {name:"إبداع للملابس",type:"محل ملابس",loan:180000,score:86,status:"موافقة",risk:"منخفض"}
+    ];
+
+    function money(n){return Number(n).toLocaleString(language==="ar"?"ar-EG":"en-US")+(language==="ar"?" ج":" EGP")}
+    function save(){localStorage.setItem("smartFinanceMonths",JSON.stringify(months));localStorage.setItem("smartFinanceBankRows",JSON.stringify(bankRows))}
+    function showToast(text){
+      const el=document.getElementById("toast");el.textContent=t(text);el.classList.add("show");
+      setTimeout(()=>el.classList.remove("show"),2600);
+    }
+    function closeModal(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"))}
+    let authenticated=false;
+    let activeBankFilter="all";
+    let currentUserName="";
+
+    function openAuth(){
+      if(!authenticated)document.getElementById("authModal").classList.add("show");
+    }
+
+    function continueToOwner(){
+      closeModal();
+      document.getElementById("ownerView").classList.remove("hidden");
+      document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
+      document.getElementById("ownerView").classList.add("active");
+      document.querySelectorAll(".role-switch button").forEach(button=>button.classList.toggle("active",button.dataset.view==="owner"));
+    }
+
+    function connectDemoAccount(){
+      const provider=document.getElementById("connectProvider").value;
+      if(!provider){showToast("اختر حسابًا تجريبيًا أو تخط هذه الخطوة");return}
+      sessionStorage.setItem("smartFinanceDemoProvider",provider);
+      document.getElementById("bankLink").value=provider==="bank"?"demo-bank":"";
+      bankFeedLoaded=provider==="bank";
+      if(bankFeedLoaded)applyDemoBankFeed();
+      continueToOwner();
+      showToast("تم الربط التجريبي بنجاح");
+    }
+
+    function applyDemoBankFeed(){
+      months=[["يوليو",72000,52000],["أغسطس",78000,56000],["سبتمبر",74000,54000],["أكتوبر",84000,59000],["نوفمبر",82000,60000],["ديسمبر",86000,61000]];
+      monthlyTableEdited=false;
+      localStorage.removeItem("smartFinanceMonthsEdited");
+      renderMonths();
+      save();
+    }
+
+    function renderMonths(){
+      document.getElementById("monthRows").innerHTML=months.map((m,i)=>`
+        <tr><td>${escapeHTML(m[0])}</td>
+          <td><input type="number" min="0" value="${Number(m[1])||0}" data-i="${i}" data-field="sales" aria-label="${language==="ar"?"مبيعات":"Sales"} ${escapeHTML(t(m[0]))}"></td>
+          <td><input type="number" min="0" value="${Number(m[2])||0}" data-i="${i}" data-field="expenses" aria-label="${language==="ar"?"مصروفات":"Expenses"} ${escapeHTML(t(m[0]))}"></td>
+          <td id="net${i}">${escapeHTML(money(m[1]-m[2]))}</td></tr>`).join("");
+      document.querySelectorAll("#monthRows input").forEach(input=>{
+        input.oninput=()=>{
+          const i=Number(input.dataset.i),field=input.dataset.field;
+          monthlyTableEdited=true;
+          localStorage.setItem("smartFinanceMonthsEdited","true");
+          bankFeedLoaded=false;
+          months[i][field==="sales"?1:2]=Number(input.value)||0;
+          document.getElementById("net"+i).textContent=money(months[i][1]-months[i][2]);
+          document.getElementById("monthlySales").value=String(Math.round(months.reduce((sum,m)=>sum+m[1],0)/months.length));
+          document.getElementById("monthlyExpenses").value=String(Math.round(months.reduce((sum,m)=>sum+m[2],0)/months.length));
+          save();updateMetrics();
+        }
+      });
+      if(!monthlyTableEdited){
+        document.getElementById("monthlySales").value=String(Math.round(months.reduce((sum,m)=>sum+m[1],0)/months.length));
+        document.getElementById("monthlyExpenses").value=String(Math.round(months.reduce((sum,m)=>sum+m[2],0)/months.length));
+      }
+      applyLanguage();
+      updateMetrics();
+    }
+
+    function changeStep(delta){
+      if(delta===1 && currentStep===4){if(validateSubmission())analyzeProject();return}
+      currentStep=Math.max(1,Math.min(4,currentStep+delta));
+      document.querySelectorAll(".form-panel").forEach(p=>p.classList.toggle("hidden",p.dataset.panel!==String(currentStep)));
+      document.querySelectorAll(".step").forEach(s=>{
+        const n=Number(s.dataset.step);s.classList.toggle("active",n===currentStep);s.classList.toggle("done",n<currentStep);
+      });
+      document.querySelectorAll(".step-line").forEach((l,i)=>l.classList.toggle("done",i+1<currentStep));
+      document.getElementById("prevBtn").classList.toggle("hidden",currentStep===1);
+      document.getElementById("nextBtn").textContent=currentStep===4?"تحليل وإرسال للبنك":"التالي";
+      document.getElementById("ownerInsights").classList.toggle("hidden",currentStep!==4);
+      applyLanguage();
+    }
+
+    document.querySelectorAll("[data-go-step]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const targetStep=Number(button.dataset.goStep);
+        button.closest(".stage-navigation").open=false;
+        changeStep(targetStep-currentStep);
+      });
+    });
+
+    function updateMetrics(){
+      const sales=months.map(m=>m[1]),expenses=months.map(m=>m[2]);
+      const avgSales=sales.reduce((a,b)=>a+b,0)/sales.length;
+      const avgExpenses=expenses.reduce((a,b)=>a+b,0)/expenses.length;
+      const net=avgSales-avgExpenses;
+      document.getElementById("avgSales").textContent=money(Math.round(avgSales));
+      document.getElementById("avgExpenses").textContent=money(Math.round(avgExpenses));
+      document.getElementById("netFlow").textContent=money(Math.round(net));
+      const loan=Number(document.getElementById("loanAmount").value)||1;
+      const term=Number(document.getElementById("loanTerm").value)||24;
+        const growth=Math.pow(1+DEMO_MONTHLY_INTEREST_RATE,term);
+        const estimatedPayment=loan*(DEMO_MONTHLY_INTEREST_RATE*growth/(growth-1));
+      document.getElementById("coverage").textContent=(estimatedPayment?net/estimatedPayment:0).toFixed(1)+"×";
+    }
+
+    function analyzeProject(){
+      if(!validateSubmission())return;
+      verifyDocuments();
+      const projectName=document.getElementById("projectName").value.trim()||"مشروع غير مسمى";
+      const loan=Number(document.getElementById("loanAmount").value)||0;
+      const term=Number(document.getElementById("loanTerm").value)||24;
+      const avgSales=months.reduce((s,m)=>s+m[1],0)/months.length;
+      const avgExpenses=months.reduce((s,m)=>s+m[2],0)/months.length;
+      const net=avgSales-avgExpenses;
+      const growth=Math.pow(1+DEMO_MONTHLY_INTEREST_RATE,term);
+      const estimatedPayment=term>0&&loan>0?loan*(DEMO_MONTHLY_INTEREST_RATE*growth/(growth-1)):0;
+      const margin=avgSales?net/avgSales*100:0;
+      const coverage=estimatedPayment?net/estimatedPayment:0;
+      const evidence=calculateEvidenceVerification();
+      let score=45;
+      score+=Math.min(25,Math.max(0,margin*0.9));
+      score+=Math.min(20,coverage*5);
+      score+=months.filter(m=>m[1]>=m[2]).length*2;
+      score=Math.max(20,Math.min(96,Math.round(score)));
+      let risk=score>=80?"منخفض":score>=65?"متوسط":"مرتفع";
+      latestReport={name:projectName,score,risk,loan,term,net,margin,coverage,estimatedPayment,documentVerification,evidence,consents:evidence.consents};
+
+      document.getElementById("scoreNumber").textContent=score;
+      document.getElementById("confidenceNumber").textContent=evidence.confidenceScore+"/100";
+      document.getElementById("confidenceSummary").textContent="تعكس اكتمال وتوافق المصادر؛ لا تثبت صحة الأوراق أو صحة المعاملات.";
+      document.getElementById("scoreRing").style.setProperty("--score",score+"%");
+      document.getElementById("scoreProgress").style.width=score+"%";
+      document.getElementById("scoreLabel").textContent=risk==="منخفض"?"جاهز بقوة":risk==="متوسط"?"مقبول للمراجعة":"يحتاج دعمًا";
+      document.getElementById("reportProjectName").textContent=projectName;
+      document.getElementById("reportReadinessScore").textContent=score+"/100";
+      document.getElementById("reportConfidenceScore").textContent=evidence.confidenceScore+"/100";
+      document.getElementById("reportStatus").textContent=risk==="منخفض"?"المؤشرات المالية جيدة — بانتظار قرار البنك":risk==="متوسط"?"المؤشرات المالية تحتاج مراجعة — بانتظار قرار البنك":"المؤشرات المالية مرتفعة المخاطر — بانتظار قرار البنك";
+      document.getElementById("marginMetric").textContent=margin.toFixed(1)+"%";
+      document.getElementById("paymentMetric").textContent=money(Math.round(estimatedPayment));
+      document.getElementById("remainingMetric").textContent=money(Math.round(net-estimatedPayment));
+      document.getElementById("aiSummary").textContent=buildAiSummary(latestReport);
+
+      const chart=document.getElementById("reportChart");chart.innerHTML="";
+      const cashFlows=months.map(m=>m[1]-m[2]);
+      const max=Math.max(...cashFlows.map(value=>Math.abs(value)),1);
+      months.forEach(m=>{
+        const net=m[1]-m[2],height=Math.max(4,Math.abs(net)/max*70),barRow=net<0?3:1;
+        chart.insertAdjacentHTML("beforeend",`<div class="bar-wrap"><i style="grid-row:${barRow};height:${height}px;align-self:${net<0?"start":"end"};${net<0?"background:var(--red)":""}"></i><span>${escapeHTML(m[0].slice(0,3))}</span></div>`);
+      });
+      document.getElementById("reportCard").classList.remove("hidden");
+      document.getElementById("ownerUpdates").insertAdjacentHTML("afterbegin",`<div class="activity"><div class="activity-icon">AI</div><div><b>تم إنشاء تقرير تجريبي (غير مرسل فعليًا)</b><small>الدرجة ${score} من 100</small></div></div>`);
+      document.getElementById("nextBtn").textContent="إعادة التحليل";
+      const bankIndex=bankRows.findIndex(r=>r.name===projectName);
+      const row={name:projectName,type:selectedBusinessTypeArabic(),loan,score,status:"قيد المراجعة",risk,documentVerification,evidence,consents:evidence.consents};
+      if(bankIndex>=0)bankRows[bankIndex]=row;else bankRows.unshift(row);
+      save();renderBankRows();applyLanguage();showToast("تم إنشاء التقرير محليًا في النموذج التجريبي — لم يُرسل فعليًا");
+    }
+
+    function renderBankRows(filter=""){
+      const rows=bankRows.filter(r=>{
+        const matchesSearch=r.name.toLowerCase().includes(filter.toLowerCase());
+        const matchesStatus=activeBankFilter==="all"||
+          (activeBankFilter==="review"&&r.status==="قيد المراجعة")||
+          (activeBankFilter==="approved"&&r.status==="موافقة")||
+          (activeBankFilter==="rejected"&&r.status==="مرفوض");
+        return matchesSearch&&matchesStatus;
+      });
+      document.getElementById("bankRows").innerHTML=rows.map((r,i)=>`
+        <tr><td><b>${escapeHTML(r.name)}</b></td><td>${escapeHTML(r.type)}</td><td>${money(r.loan)}</td><td><b>${Number(r.score)||0}</b>/100</td>
+        <td><span class="status ${r.risk==="منخفض"?"good":r.risk==="مرتفع"?"risk":"review"}">${escapeHTML(r.risk)}</span></td>
+        <td><span class="status ${r.status==="موافقة"?"good":r.status==="مرفوض"?"risk":"review"}">${escapeHTML(r.status)}</span></td>
+        <td><button class="secondary" onclick="openBankReport(${bankRows.indexOf(r)})">عرض التقرير</button></td></tr>`).join("");
+      document.getElementById("bankTotal").textContent=bankRows.length;
+      document.getElementById("bankReview").textContent=bankRows.filter(r=>r.status==="قيد المراجعة").length;
+      document.getElementById("bankApproved").textContent=bankRows.filter(r=>r.status==="موافقة").length;
+      document.getElementById("bankValue").textContent=(bankRows.reduce((s,r)=>s+r.loan,0)/1000).toLocaleString(language==="ar"?"ar-EG":"en-US")+(language==="ar"?" ألف":"K");
+      applyLanguage();
+    }
+
+    function openBankReport(i){
+      selectedBankRow=i;
+      const r=bankRows[i];
+      const evidence=r.evidence||{confidenceScore:0,sources:[],onsiteItems:["لم يتم التحقق من المستندات رسميًا"],consents:r.consents||{}};
+      const confidence=Number(evidence.confidenceScore)||0;
+      const sourceRows=(evidence.sources||[]).map(source=>{
+        const level=source.level||"مُعلن من صاحب المشروع فقط";
+        const levelClass=level==="موثّق من المصدر"?"verified":level==="متقاطع مع مصدر آخر"?"crossed":"owner";
+        const icon=levelClass==="verified"?"🟢":levelClass==="crossed"?"🟡":"🔴";
+        return `<tr><td>${escapeHTML(source.name)}</td><td class="source-badge ${levelClass}">${icon} <span>${escapeHTML(level)}</span></td></tr>`;
+      }).join("");
+      const onsiteItems=(evidence.onsiteItems||[]).map(item=>`<li>${escapeHTML(item)}</li>`).join("");
+      const docStatus=r.documentVerification?r.documentVerification.level:"لم يتم التحقق من المستندات رسميًا";
+      document.getElementById("bankReportDetail").innerHTML=`
+        <div class="metric-list">
+          <div class="metric"><span>اسم المشروع</span><b>${escapeHTML(r.name)}</b></div>
+          <div class="metric"><span>قيمة القرض</span><b>${escapeHTML(money(Number(r.loan)||0))}</b></div>
+          <div class="metric"><span>درجة الجاهزية</span><b>${Number(r.score)||0}/100</b></div>
+          <div class="metric"><span>درجة الثقة في البيانات</span><b>${confidence}/100</b></div>
+          <div class="metric"><span>تصنيف المخاطر</span><b>${escapeHTML(r.risk)}</b></div>
+        </div>
+        <div class="score-pair"><div class="score-chip">درجة الجاهزية<b>${Number(r.score)||0}/100</b></div><div class="score-chip">الثقة<b>${confidence}/100</b></div></div>
+        <div class="ai-box" style="margin-top:14px"><b>حالة فحص المستندات:</b> <span>${escapeHTML(docStatus)}</span>. <span>لا يثبت الفحص المحلي أصالة المستند رسميًا.</span></div>
+        <h3 style="margin-top:14px">مصادر البيانات ومستوى التوثيق</h3>
+        <table class="source-table"><thead><tr><th>المصدر</th><th>مستوى التوثيق</th></tr></thead><tbody>${sourceRows}</tbody></table>
+        <h3 style="margin-top:14px">المستندات المرفوعة</h3>
+        <table class="source-table"><thead><tr><th>اسم الملف</th><th>نوع المستند</th><th>حالة الفحص</th></tr></thead>
+        <tbody>${(evidence.files||[]).map(file=>`<tr><td>${escapeHTML(file.name)}</td><td>${escapeHTML(DOCUMENT_LABELS[file.category]||"مستند آخر")}</td><td>${file.duplicate?"ملف مكرر يحتاج مراجعة":"فحص تقني أولي"}</td></tr>`).join("")}</tbody></table>
+        <div class="ai-box" style="margin-top:14px"><b>طريقة التعامل:</b> <span>${escapeHTML(evidence.paymentMode==="cash"?"نقدي بالكامل":evidence.paymentMode==="mixed"?"مختلط: نقدي وبنكي":"بنكي بالكامل")}</span><br><span>إجمالي النقد المسجل:</span> <b>${escapeHTML(money(Number(evidence.cashSales)||0))}</b><br><span>عدد المعاملات النقدية:</span> <b>${Number(evidence.cashTransactions)||0}</b><br><span>حالة دفتر الكاش:</span> <span>${escapeHTML(evidence.cashLevel||"لم يتم إدخال معلومات")}</span></div>
+        <h3 style="margin-top:14px">نقاط تحتاج معاينة ميدانية</h3>
+        ${onsiteItems?`<ul class="onsite-list">${onsiteItems}</ul>`:`<p>لا توجد تناقضات آلية محددة؛ التحقق المستقل يظل من مسؤولية البنك.</p>`}
+        <div class="secure-note">تقرير أداة مساعدة وليس قرارًا ائتمانيًا. القرار النهائي والتحقق للبنك.</div>
+        <div class="secure-note">موافقة مشاركة البيانات مع البنك: ${evidence.consents&&evidence.consents.shareWithBank?"نعم":"لا"}<br>موافقة الاستعلام الائتماني: ${evidence.consents&&evidence.consents.creditInquiry?"نعم":"لا"}</div>`;
+      document.getElementById("bankDecisionReason").value=r.decisionReason||"";
+      document.getElementById("bankReportModal").classList.add("show");
+      applyLanguage();
+    }
+
+    function bankDecision(status){
+      if(selectedBankRow===null)return;
+      const reason=document.getElementById("bankDecisionReason").value.trim();
+      if(!reason){showToast("سبب القرار مطلوب");return}
+      if(!confirm(t("هل تريد تأكيد القرار؟")))return;
+      bankRows[selectedBankRow].status=status;
+      bankRows[selectedBankRow].decisionReason=reason;
+      save();renderBankRows(document.getElementById("bankSearch").value);closeModal();
+      showToast(status==="موافقة"?"تم اعتماد الطلب":"تم رفض الطلب");
+    }
+
+    function generateBankRow(){
+      if(!latestReport){showToast("قم بتحليل مشروع من واجهة صاحب المشروع أولًا");return}
+      const r=latestReport;
+      const row={name:r.name,type:selectedBusinessTypeArabic(),loan:r.loan,score:r.score,status:r.risk==="منخفض"?"موافقة":"قيد المراجعة",risk:r.risk,documentVerification:r.documentVerification,evidence:r.evidence};
+      bankRows.unshift(row);save();renderBankRows();showToast("تمت إضافة الطلب التجريبي");
+    }
+
+    document.querySelectorAll(".role-switch button").forEach(button=>{
+      button.onclick=()=>{
+        if(button.dataset.view==="owner"&&!authenticated){openAuth();return}
+        document.querySelectorAll(".role-switch button").forEach(b=>b.classList.remove("active"));
+        button.classList.add("active");
+        document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+        document.getElementById(button.dataset.view==="bank"?"bankView":"ownerView").classList.add("active");
+        document.querySelector(".stage-navigation").hidden=button.dataset.view==="bank";
+      }
+    });
+
+    function finishAuthentication(name){
+      authenticated=true;
+      currentUserName=name||(language==="ar"?"صاحب المشروع":"Business Owner");
+      sessionStorage.setItem("smartFinanceDemoAuthenticated","true");
+      updateOwnerTitle();
+      ["fullName","phone","nationalId","loginPhone","loginPassword","registerPassword"].forEach(id=>{
+        const field=document.getElementById(id);
+        if(field)field.value="";
+      });
+      closeModal();
+      document.getElementById("connectModal").classList.add("show");
+      applyLanguage();
+    }
+
+    document.getElementById("loginForm").onsubmit=e=>{
+      e.preventDefault();
+      const phone=document.getElementById("loginPhone").value.trim();
+      if(!/^01[0-9]{9}$/.test(phone)){showToast("أدخل رقم هاتف مصري صحيحًا");return}
+      finishAuthentication("");
+    };
+
+    document.getElementById("registerForm").onsubmit=e=>{
+      e.preventDefault();
+      const phone=document.getElementById("phone").value.trim();
+      const nationalId=document.getElementById("nationalId").value.trim();
+      if(!/^01[0-9]{9}$/.test(phone)){showToast("أدخل رقم هاتف مصري صحيحًا");return}
+      if(!/^[0-9]{14}$/.test(nationalId)){showToast("أدخل رقمًا قوميًّا من 14 رقمًا");return}
+      finishAuthentication(document.getElementById("fullName").value.trim());
+    };
+
+    document.getElementById("showRegister").onclick=()=>{
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("registerForm").classList.remove("hidden");
+      document.getElementById("createAccountPrompt").classList.add("hidden");
+      document.getElementById("backToLogin").classList.remove("hidden");
+      document.getElementById("authTitle").textContent="إنشاء حساب جديد";
+      applyLanguage();
+    };
+    document.getElementById("backToLogin").onclick=()=>{
+      document.getElementById("registerForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("createAccountPrompt").classList.remove("hidden");
+      document.getElementById("backToLogin").classList.add("hidden");
+      document.getElementById("authTitle").textContent="تسجيل الدخول";
+      applyLanguage();
+    };
+
+    document.querySelectorAll("[data-upload-trigger]").forEach(zone=>{
+      const type=zone.dataset.uploadTrigger;
+      const input=document.querySelector(`.category-file-input[data-doc-type="${type}"]`);
+      zone.onclick=()=>input.click();
+      zone.ondragover=e=>{e.preventDefault();zone.classList.add("drag")};
+      zone.ondragleave=()=>zone.classList.remove("drag");
+      zone.ondrop=e=>{e.preventDefault();zone.classList.remove("drag");addFiles(type,e.dataTransfer.files)};
+      input.onchange=()=>addFiles(type,input.files);
+    });
+    function renderInvoiceVerificationRecords(){
+      const container=document.getElementById("invoiceVerificationRecords");
+      const existingValues=[...container.querySelectorAll(".invoice-verification-record")].map(record=>{
+        const values={};
+        record.querySelectorAll("[data-invoice-field]").forEach(input=>values[input.dataset.invoiceField]=input.value);
+        return values;
+      });
+      container.innerHTML=Array.from({length:invoiceVerificationFieldCount},()=>`
+        <div class="invoice-verification-record">
+          <div class="verification-grid">
+            <label>رقم الفاتورة<input data-invoice-field="invoiceNumber" placeholder="مثال: INV-2026-00431"></label>
+            <label>الرقم الضريبي للبائع أو المورد<input data-invoice-field="supplierTaxId" inputmode="numeric" placeholder="الرقم المسجل رسميًا"></label>
+            <label>تاريخ الفاتورة<input data-invoice-field="invoiceDate" type="date"></label>
+            <label>إجمالي الفاتورة (جنيه)<input data-invoice-field="invoiceTotal" type="number" min="0" placeholder="0"></label>
+            <label class="full">رقم مرجع الفحص الضريبي أو رمز التحقق (اختياري)<input data-invoice-field="taxReference" placeholder="UUID / QR reference / رقم الإيصال الإلكتروني"></label>
+          </div>
+        </div>`).join("");
+      container.querySelectorAll(".invoice-verification-record").forEach((record,index)=>{
+        const values=existingValues[index]||{};
+        record.querySelectorAll("[data-invoice-field]").forEach(input=>{
+          input.value=values[input.dataset.invoiceField]||"";
+        });
+      });
+      applyLanguage();
+    }
+
+    function addInvoiceVerificationRecord(){
+      invoiceVerificationFieldCount+=1;
+      renderInvoiceVerificationRecords();
+    }
+
+    function renderSupplierInvoiceFields(){
+      const container=document.getElementById("supplierInvoiceUploadFields");
+      container.innerHTML=Array.from({length:invoiceUploadFieldCount},(_,index)=>`
+        <div class="invoice-upload-field">
+          <div class="upload-zone" data-invoice-trigger="${index}"><span>اضغط لاختيار فاتورة المورد</span> <b>${index+1}</b> <span>PDF أو صورة</span></div>
+          <input class="invoice-file-input" data-invoice-slot="${index}" type="file" accept=".pdf,image/*" hidden>
+        </div>`).join("");
+      container.querySelectorAll(".invoice-upload-field").forEach(field=>{
+        const zone=field.querySelector("[data-invoice-trigger]");
+        const input=field.querySelector(".invoice-file-input");
+        zone.onclick=()=>input.click();
+        zone.ondragover=e=>{e.preventDefault();zone.classList.add("drag")};
+        zone.ondragleave=()=>zone.classList.remove("drag");
+        zone.ondrop=e=>{e.preventDefault();zone.classList.remove("drag");addFiles("supplierInvoices",e.dataTransfer.files,Number(input.dataset.invoiceSlot))};
+        input.onchange=()=>addFiles("supplierInvoices",input.files,Number(input.dataset.invoiceSlot));
+      });
+      applyLanguage();
+    }
+
+    function addSupplierInvoiceUploadField(){
+      invoiceUploadFieldCount+=1;
+      renderSupplierInvoiceFields();
+    }
+
+    async function sha256(file){
+      const buffer=await file.arrayBuffer();
+      if(window.crypto&&crypto.subtle){
+        const digest=await crypto.subtle.digest("SHA-256",buffer);
+        return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+      }
+      let hash=2166136261;
+      for(const byte of new Uint8Array(buffer)){hash^=byte;hash=Math.imul(hash,16777619)}
+      return "fallback-"+(hash>>>0).toString(16);
+    }
+
+    async function inspectFileSignature(file){
+      const buffer=await file.slice(0,12).arrayBuffer();
+      const bytes=new Uint8Array(buffer);
+      if(file.type==="application/pdf")return String.fromCharCode(...bytes.slice(0,5))==="%PDF-"?"PDF صالح":"توقيع PDF غير صالح";
+      if(file.type==="image/jpeg"&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255)return "صورة JPG صالحة";
+      if(file.type==="image/png"&&bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71)return "صورة PNG صالحة";
+      if(file.type.startsWith("image/"))return "نوع الصورة مدعوم؛ يلزم فحص ميداني";
+      return "نوع ملف غير مدعوم للتحقق";
+    }
+
+    async function addFiles(type,files,uploadSlot){
+      for(const file of [...files]){
+        if(file.size>10*1024*1024){showToast("الملف أكبر من 10 ميجابايت");continue}
+        if(!file.type||(!file.type.includes("pdf")&&!file.type.startsWith("image/"))){showToast("يرجى رفع PDF أو صورة فقط");continue}
+        const hash=await sha256(file);
+        const duplicate=uploadedDocuments.some(doc=>doc.hash===hash);
+        const signature=await inspectFileSignature(file);
+        const document={name:file.name,size:file.size,mimeType:file.type,category:type,uploadSlot,hash,signature,duplicate};
+        uploadedDocuments.push(document);
+        documentVerification=null;
+      }
+      renderDocumentFiles();
+      document.getElementById("documentVerificationSummary").textContent="تم رفع الملفات. الفحص المحلي لا يثبت الأصالة رسميًا.";
+      applyLanguage();
+    }
+
+    function renderDocumentFiles(){
+      document.querySelectorAll("[data-file-list]").forEach(list=>{
+        const category=list.dataset.fileList;
+        list.innerHTML=uploadedDocuments.map((doc,index)=>({doc,index})).filter(item=>item.doc.category===category).map(({doc,index})=>{
+          const status=doc.duplicate?"risk":doc.signature.includes("غير صالح")?"risk":"review";
+          const label=doc.duplicate?"ملف مكرر":doc.signature.includes("غير صالح")?"توقيع غير صحيح":"فحص تقني أولي";
+          return `<div class="file-item"><div class="file-details"><b>📎 ${escapeHTML(doc.name)}</b><small>${escapeHTML(doc.signature)}</small><small>${Math.ceil((Number(doc.size)||0)/1024)} <span>كيلوبايت</span></small><small>SHA-256: ${escapeHTML(String(doc.hash||"").slice(0,16))}…</small></div><span class="verification-status ${status}">${escapeHTML(label)}</span><button type="button" class="link-btn" onclick="removeDocument(${index})">إزالة</button></div>`;
+        }).join("");
+      });
+      applyLanguage();
+    }
+
+    function removeDocument(index){
+      uploadedDocuments.splice(index,1);
+      documentVerification=null;
+      renderDocumentFiles();
+    }
+
+    function requiredDocumentsMissing(){
+      const missing=[];
+      if(!uploadedDocuments.some(doc=>doc.category==="identity"))missing.push(DOCUMENT_LABELS.identity);
+      if(!uploadedDocuments.some(doc=>doc.category==="businessProof"))missing.push("سجل تجاري أو بطاقة ضريبية");
+      if(!uploadedDocuments.some(doc=>doc.category==="license"))missing.push(DOCUMENT_LABELS.license);
+      return missing;
+    }
+
+    function validateSubmission(){
+      const missing=requiredDocumentsMissing();
+      const docMessage=document.getElementById("documentRequirementMessage");
+      const consentMessage=document.getElementById("consentRequirementMessage");
+      docMessage.innerHTML=missing.length?`<span>يرجى استكمال الأوراق الإجبارية:</span> ${missing.map(label=>`<span>${escapeHTML(label)}</span>`).join("، ")}`:"";
+      const consents=document.getElementById("consentBankShare").checked&&document.getElementById("consentIscore").checked;
+      consentMessage.textContent=consents?"":"يرجى الموافقة على مشاركة البيانات والاستعلام الائتماني قبل الإرسال.";
+      applyLanguage();
+      if(missing.length||!consents){
+        if(missing.length){
+          currentStep=1;
+          changeStep(0);
+          document.getElementById("requiredDocuments").scrollIntoView({behavior:"smooth",block:"center"});
+        }else{
+          currentStep=4;
+          changeStep(0);
+          document.querySelector(".consent-list").scrollIntoView({behavior:"smooth",block:"center"});
+        }
+        return false;
+      }
+      return true;
+    }
+
+    function verifyDocuments(){
+      const invoiceRecords=[...document.querySelectorAll(".invoice-verification-record")].map(record=>({
+        invoiceNumber:record.querySelector('[data-invoice-field="invoiceNumber"]').value.trim(),
+        supplierTaxId:record.querySelector('[data-invoice-field="supplierTaxId"]').value.trim(),
+        invoiceDate:record.querySelector('[data-invoice-field="invoiceDate"]').value,
+        invoiceTotal:Number(record.querySelector('[data-invoice-field="invoiceTotal"]').value)||0,
+        taxReference:record.querySelector('[data-invoice-field="taxReference"]').value.trim()
+      }));
+      const completedInvoiceRecords=invoiceRecords.filter(record=>
+        record.invoiceNumber||record.supplierTaxId||record.invoiceDate||record.invoiceTotal||record.taxReference
+      );
+      const invoiceFiles=uploadedDocuments.filter(doc=>doc.category==="supplierInvoices");
+      const duplicate=uploadedDocuments.some(doc=>doc.duplicate);
+      const invalidSignature=uploadedDocuments.some(doc=>doc.signature.includes("غير صالح")||doc.signature.includes("غير مدعوم"));
+      const hasInvoiceData=Boolean(completedInvoiceRecords.length||invoiceFiles.length);
+      const missingFields=hasInvoiceData&&(
+        completedInvoiceRecords.length!==invoiceFiles.length||
+        completedInvoiceRecords.some(record=>!record.invoiceNumber||!record.supplierTaxId||!record.invoiceDate||record.invoiceTotal<=0)
+      );
+      let status="review",level=hasInvoiceData?"يتطلب مراجعة بشرية":"لم يتم التحقق من المستندات رسميًا";
+      if(duplicate||invalidSignature||missingFields){status="risk";level="فحص مالي إضافي مطلوب"}
+      if(!duplicate&&!invalidSignature&&!missingFields&&hasInvoiceData){status="review";level="بيانات مكتملة — لم يتم التحقق رسميًا"}
+
+      const firstInvoiceRecord=completedInvoiceRecords[0]||{};
+      documentVerification={
+        status,level,invoices:completedInvoiceRecords,
+        invoiceNumber:firstInvoiceRecord.invoiceNumber||"",
+        supplierTaxId:firstInvoiceRecord.supplierTaxId||"",
+        invoiceDate:firstInvoiceRecord.invoiceDate||"",
+        invoiceTotal:firstInvoiceRecord.invoiceTotal||0,
+        taxReference:firstInvoiceRecord.taxReference||"",
+        fileCount:invoiceFiles.length,
+        hasInvoiceData,
+        duplicates:duplicate,
+        invalidSignature,
+        officialApiChecked:false
+      };
+      const summary=document.getElementById("documentVerificationSummary");
+      summary.className="secure-note";
+      summary.innerHTML=`<b>نتيجة الفحص:</b> <span>${escapeHTML(level)}</span>. <br>يتم حساب بصمة SHA-256 لكل ملف، وفحص بيانات الحقول وصحة توقيع الصيغة وعدم تكرار الملف. لا يثبت هذا الفحص أصالة المستند رسميًا؛ يلزم التحقق من جهة الضرائب أو البائع وتأكيد حركة الدفع.`;
+      renderDocumentFiles();
+      applyLanguage();
+      showToast(language==="ar"?"تم فحص المستندات تجريبيًا":"Document check complete");
+    }
+
+    function calculateEvidenceVerification(){
+      const paymentMode=document.getElementById("paymentMode").value;
+      const cashSales=Number(document.getElementById("cashSales").value)||0;
+      const cashTransactions=Number(document.getElementById("cashTransactions").value)||0;
+      const cashLedger=document.getElementById("cashLedger").value;
+      let cashStatus="good",cashLevel="إثبات نقدي مدعوم";
+      if(paymentMode==="cash"){
+        if(cashLedger==="no"){cashStatus="risk";cashLevel="تعامل نقدي بدون دفتر يومية"}
+        else if(cashSales<=0||cashTransactions<=0){cashStatus="review";cashLevel="دفتر الكاش موجود لكن بيانات المعاملات غير مكتملة"}
+      }
+      if(paymentMode==="mixed"&&cashLedger==="no"){cashStatus="review";cashLevel="تعامل مختلط يحتاج دفتر كاش وإثباتات بنكية"}
+
+      const missing=requiredDocumentsMissing();
+      const optionalCategories=OPTIONAL_DOCUMENT_TYPES.filter(type=>uploadedDocuments.some(doc=>doc.category===type));
+      const duplicate=uploadedDocuments.some(doc=>doc.duplicate);
+      const invalidFiles=uploadedDocuments.some(doc=>doc.signature.includes("غير صالح")||doc.signature.includes("غير مدعوم"));
+      const bankConnected=document.getElementById("bankLink").value==="demo-bank"&&bankFeedLoaded;
+
+      let confidenceScore=0;
+      confidenceScore+=missing.length===0?25:Math.max(0,25-(missing.length*(25/REQUIRED_DOCUMENT_TYPES.length)));
+      confidenceScore+=optionalCategories.length*5;
+      confidenceScore+=documentVerification&&documentVerification.hasInvoiceData&&documentVerification.status!=="risk"?15:0;
+      confidenceScore+=bankConnected?20:paymentMode==="mixed"?12:paymentMode==="cash"?10:10;
+      confidenceScore+=cashLedger==="yes"?15:0;
+      confidenceScore=Math.max(0,Math.min(100,confidenceScore));
+
+      const sources=[
+        {name:"هوية صاحب المشروع",level:"مُعلن من صاحب المشروع فقط"},
+        {name:"السجل التجاري أو البطاقة الضريبية",level:"مُعلن من صاحب المشروع فقط"},
+        {name:"ترخيص النشاط",level:"مُعلن من صاحب المشروع فقط"},
+        {name:"المبيعات الشهرية",level:bankConnected?"موثّق من المصدر":"مُعلن من صاحب المشروع فقط"},
+        {name:"تكامل البنك التجريبي",level:bankConnected?"موثّق من المصدر":"لا يوجد تكامل بنكي فعلي في هذا النموذج"}
+      ];
+      OPTIONAL_DOCUMENT_TYPES.forEach(type=>{
+        if(type!=="cashLedger"&&uploadedDocuments.some(doc=>doc.category===type)){
+          sources.push({name:DOCUMENT_LABELS[type],level:"مُعلن من صاحب المشروع فقط"});
+        }
+      });
+      if((cashLedger==="yes"||uploadedDocuments.some(doc=>doc.category==="cashLedger"))&&!sources.some(source=>source.name==="دفتر الكاش")){
+        sources.push({name:"دفتر الكاش",level:"مُعلن من صاحب المشروع فقط"});
+      }
+      let evidenceLevel="إثباتات متوازنة — مراجعة عادية";
+      let evidenceStatus="review";
+      const documentRisk=documentVerification&&documentVerification.status==="risk";
+      if(cashStatus==="risk"||documentRisk||duplicate||invalidFiles){
+        evidenceStatus="risk";evidenceLevel="دليل غير مكتمل أو متعارض — مراجعة ميدانية أو بشرية";
+      }else if(cashStatus==="good"&&bankConnected){
+        evidenceStatus="good";evidenceLevel="إثباتات متقاطعة ومتطابقة جزئيًا";
+      }
+      const onsiteItems=[];
+      if(paymentMode==="cash"&&cashLedger==="no")onsiteItems.push("تعامل نقدي بدون دفتر كاش");
+      if(duplicate)onsiteItems.push("ملف مكرر يحتاج مراجعة");
+      if(invalidFiles)onsiteItems.push("ملف مكرر أو بصيغة غير متوقعة");
+      if(missing.length)onsiteItems.push("هناك أوراق إجبارية ناقصة");
+      if(documentRisk)onsiteItems.push("توجد حقول فاتورة ناقصة أو لم تُراجع");
+      return {
+        paymentMode,cashSales,cashTransactions,cashLedger,cashStatus,cashLevel,
+        documents:documentVerification,evidenceStatus,evidenceLevel,
+        confidenceScore,sources,onsiteItems,bankConnected,
+        files:uploadedDocuments.map(file=>({name:file.name,category:file.category,duplicate:Boolean(file.duplicate)})),
+        consents:{shareWithBank:document.getElementById("consentBankShare").checked,creditInquiry:document.getElementById("consentIscore").checked}
+      };
+    }
+
+    document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{
+      if(e.target!==m)return;
+      if(m.id==="connectModal")continueToOwner();
+      else if(m.id!=="authModal")closeModal();
+    });
+    document.querySelectorAll(".bank-nav button").forEach(button=>{
+      button.onclick=()=>{
+        document.querySelectorAll(".bank-nav button").forEach(item=>item.classList.remove("active"));
+        button.classList.add("active");
+        activeBankFilter=button.dataset.filter;
+        renderBankRows(document.getElementById("bankSearch").value);
+      };
+    });
+    document.getElementById("bankSearch").oninput=e=>renderBankRows(e.target.value);
+    function toggleLanguage(){
+      language=language==="ar"?"en":"ar";
+      localStorage.setItem("smartFinanceLanguage",language);
+      applyLanguage();
+      renderMonths();
+      renderBankRows(document.getElementById("bankSearch").value);
+      updateMetrics();
+      if(latestReport){
+        document.getElementById("paymentMetric").textContent=money(Math.round(latestReport.estimatedPayment));
+        document.getElementById("remainingMetric").textContent=money(Math.round(latestReport.net-latestReport.estimatedPayment));
+        document.getElementById("aiSummary").textContent=buildAiSummary(latestReport);
+      }
+    }
+    ["languageToggle","languageToggleAuth","languageToggleConnect"].forEach(id=>{
+      document.getElementById(id).onclick=toggleLanguage;
+    });
+    document.getElementById("monthlySales").oninput=()=>{
+      const value=Number(document.getElementById("monthlySales").value)||0;
+      if(monthlyTableEdited)return;
+      bankFeedLoaded=false;
+      months.forEach(m=>m[1]=value);
+      document.querySelectorAll('#monthRows input[data-field="sales"]').forEach(input=>input.value=String(value));
+      months.forEach((m,i)=>document.getElementById("net"+i).textContent=money(m[1]-m[2]));
+      save();updateMetrics();
+    };
+    document.getElementById("monthlyExpenses").oninput=()=>{
+      const value=Number(document.getElementById("monthlyExpenses").value)||0;
+      if(monthlyTableEdited)return;
+      bankFeedLoaded=false;
+      months.forEach(m=>m[2]=value);
+      document.querySelectorAll('#monthRows input[data-field="expenses"]').forEach(input=>input.value=String(value));
+      months.forEach((m,i)=>document.getElementById("net"+i).textContent=money(m[1]-m[2]));
+      save();updateMetrics();
+    };
+    ["loanAmount","loanTerm"].forEach(id=>document.getElementById(id).oninput=updateMetrics);
+    document.getElementById("bankLink").onchange=()=>{
+      bankFeedLoaded=document.getElementById("bankLink").value==="demo-bank";
+      if(bankFeedLoaded)applyDemoBankFeed();
+      else updateMetrics();
+    };
+    function selectedBusinessTypeArabic(){
+      const names={bakery:"مخبز ومحل أغذية",clothing:"محل ملابس",repair:"ورشة صيانة","home-services":"خدمات منزلية",ecommerce:"تجارة إلكترونية"};
+      return names[document.getElementById("businessType").value]||"نشاط آخر";
+    }
+    function buildAiSummary(report){
+      if(language==="ar"){
+        return `يحقق المشروع متوسط صافي تدفق شهري قدره ${money(Math.round(report.net))}. نسبة التغطية التقديرية للدفعة ${report.coverage.toFixed(1)} مرة، وهامش الربح ${report.margin.toFixed(1)}%. ${report.risk==="منخفض"?"أظهرت السجلات استقرارًا جيدًا وقدرة مناسبة على السداد.":report.risk==="متوسط"?"السجلات مقبولة بشرط مراجعة التزامات القرض وفحص شهور الانخفاض.":"يوصى بمراجعة المصروفات أو خفض مبلغ القرض قبل اعتماد الطلب."}`;
+      }
+      const closing=report.risk==="منخفض"
+        ?"The records indicate good stability and a suitable capacity to repay."
+        :report.risk==="متوسط"
+          ?"The records are acceptable, subject to reviewing loan obligations and lower-performing months."
+          :"Consider reducing expenses or the requested loan amount before approval.";
+      return `The business generates average monthly net cash flow of ${money(Math.round(report.net))}. Estimated payment coverage is ${report.coverage.toFixed(1)}x, with a profit margin of ${report.margin.toFixed(1)}%. ${closing}`;
+    }
+    function updateOwnerTitle(){
+      if(authenticated){
+        const defaultName=currentUserName==="صاحب المشروع"||currentUserName==="Business Owner";
+        document.getElementById("ownerTitle").textContent=t("مرحبًا، ")+(defaultName?t("صاحب المشروع"):currentUserName);
+      }
+    }
+
+    renderSupplierInvoiceFields();renderInvoiceVerificationRecords();renderMonths();renderBankRows();applyLanguage();
+    if(sessionStorage.getItem("smartFinanceDemoAuthenticated")==="true"){
+      authenticated=true;
+      currentUserName=language==="ar"?"صاحب المشروع":"Business Owner";
+      updateOwnerTitle();
+      document.getElementById("ownerView").classList.remove("hidden");
+    }else{
+      document.getElementById("authModal").classList.add("show");
+    }
+  </script>
+</body>
+</html>
